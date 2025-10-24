@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Barışalım mı?</title>
+  <style>
+    :root{--base-scale:1}
+    body{display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:linear-gradient(135deg,#f8f9fb,#e6f2ff)}
+    .card{background:white;padding:36px;border-radius:12px;box-shadow:0 8px 30px rgba(20,30,50,0.08);text-align:center;max-width:420px;width:90%}
+    h1{margin:0 0 18px;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;font-size:28px;color:#0b3a66}
+    .buttons{display:flex;gap:14px;justify-content:center;margin-top:18px}
+    button{padding:12px 20px;border-radius:10px;border:0;font-weight:700;cursor:pointer;font-size:16px;transition:transform 220ms ease,opacity 220ms ease}
+    #evet{background:#34c759;color:white;transform-origin:center;}
+    #hayir{background:#ff3b30;color:white}
+    #evet{transform:scale(var(--scale,1));}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="baslik">Barışalım mı?</h1>
+    <div class="buttons">
+      <button id="evet">Evet</button>
+      <button id="hayir">Hayır</button>
+    </div>
+  </div>
+
+  <script>
+    let count = 0;
+    const hayirBtn = document.getElementById('hayir');
+    const evetBtn = document.getElementById('evet');
+    const baslik = document.getElementById('baslik');
+
+    function updateEvetScale() {
+      const scale = 1 + 0.12 * count;
+      evetBtn.style.setProperty('--scale', scale);
+      evetBtn.style.padding = `${12 + Math.round(4 * count)}px ${20 + Math.round(6 * count)}px`;
+    }
+
+    hayirBtn.addEventListener('click', () => {
+      count += 1;
+      updateEvetScale();
+      if (count >= 5) {
+        hayirBtn.style.transition = 'opacity 300ms ease, transform 300ms ease';
+        hayirBtn.style.opacity = '0';
+        hayirBtn.style.transform = 'translateY(8px) scale(0.8)';
+        setTimeout(() => { hayirBtn.style.display = 'none'; }, 320);
+      }
+    });
+
+    evetBtn.addEventListener('click', () => {
+      baslik.textContent = 'Barıştııkkk 💚 Gel manitam ol!';
+      evetBtn.style.display = 'none';
+      hayirBtn.style.display = 'none';
+    });
+
+    updateEvetScale();
+  </script>
+</body>
+</html>
